@@ -1,0 +1,5 @@
+host = "gateway01.ap-southeast-1.prod.aws.tidbcloud.com",
+        user = "4J9Cc9LjRfDMTba.root",
+        password = "IlFvvEADqlPzX7EC",
+        database = "student_task_manager",
+        port = 4000

@@ -1,0 +1,40 @@
+{% set path = request.path.rstrip('/') or '/' %}
+{% set links = [
+    ('/', 'Dashboard'),
+    ('/students', 'Students'),
+    ('/add_student', 'Add Student'),
+    ('/attendance', 'Attendance'),
+    ('/attendance_report', 'Attendance Report'),
+    ('/attendance_summary', 'Attendance Summary'),
+    ('/tasks', 'Tasks'),
+    ('/add_task', 'Add Task'),
+    ('/assign_task', 'Assign Task'),
+    ('/student_tasks', 'Student Tasks'),
+    ('/performance_report', 'Performance Report')
+] %}
+
+<nav class="top-navbar px-4 py-2">
+    <div class="d-flex flex-wrap align-items-center">
+
+        <a class="brand" href="/">Student Task Manager</a>
+
+        <div class="menu d-flex flex-wrap align-items-center">
+            {% for url, label in links %}
+                {% set active = path == url
+                    or (url == '/' and path == '/index')
+                    or (url == '/students' and path.startswith('/edit_students'))
+                    or (url == '/add_student' and path == '/add_students')
+                    or (url == '/student_tasks' and path == '/student_task') %}
+                <a href="{{ url }}" class="{{ 'active' if active }}">{{ label }}</a>
+            {% endfor %}
+        </div>
+
+         <div class="navbar-nav ms-auto">
+
+            <a class="nav-link text-warning" href="/logout">
+                logout
+            </a>
+        </div>
+
+    </div>
+</nav>
